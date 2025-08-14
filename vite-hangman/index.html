@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -13,7 +13,13 @@
 
 <body>
   <div id="app">
-    <h1 class="font-bold">Hello WORLD!!!</h1>
+    <div class="absolute top-6 right-6">
+      <input type="checkbox" />
+    </div>
+    <h1 class="logo">[HANGMAN GAME]</h1>
+    <div id="game" class="mt-10 flex flex-col items-center">
+      <button id="startGame" class="button-primary">Start game</button>
+    </div>
   </div>
   <script type="module" src="./src/js/main.js"></script>
 </body>
