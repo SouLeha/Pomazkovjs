@@ -1,4 +1,5 @@
-import { WORDS } from "./consts"
+import { WORDS, KEYBOARD_LETTERS } from "./consts"
+
 
 const gameDiv = document.getElementById('game') // константу специально выносим в глобальную зону видимости чтобы любая функция могла иметь к ней доступ
 
@@ -11,15 +12,17 @@ const createPlaceholdersHTML = () => {
     //acc -> accumulator
     //curr -> current
 
-   const x = wordArray.reduce((acc, curr, i) => acc + `<h1 id="letter_${i}" class="letter">_</h1>`, '')
-    console.log(x);
-    
+   const placeholdersHTML = wordArray.reduce((acc, curr, i) => acc + `<h1 id="letter_${i}" class="letter">_</h1>`, '')
+
 //2---------------------------------------------------
+    // const placeholdersArray = Array.from('_'.repeat(word.length))
 
-    console.log(Array.from(word));// пример если получаем слово CODE то получаем  массив ['c','o','d','e']
-    console.log(Array.from('_'.repeat(word.length)));// в этом примере мы предлогаем вместо букв рандомного слова показать нижние подчеркивания, и повторить это столько раз сколько букв в слове
+    // const placeholdersHTML = placeholdersArray.reduce((acc, curr, i) => acc + `<h1 id="letter_${i}" class="letter">${curr}</h1>`, '')
+
+// console.log(Array.from(word));// пример если получаем слово CODE то получаем  массив ['c','o','d','e']
+//  console.log(Array.from('_'.repeat(word.length)));// в этом примере мы предлогаем вместо букв рандомного слова показать нижние подчеркивания, и повторить это столько раз сколько букв в слове
     
-
+// 3---------------------------------------------------------
     // gameDiv.innerHTML = '<h1>Game</h1>' // перезаписывает все что находится в теге h1 в рамках нашего дива
 
     // gameDiv.innerHTML = `<h1>${wordToGuess}</h1>` // , для передачи динамических данных нам нужно использовать наклонные кавычки `` обязательно ставим знак доллара и фигурные скобки, внутрь фигурных скобок передаем JS код
@@ -29,7 +32,7 @@ const createPlaceholdersHTML = () => {
     //     placeholdersHTML = placeholdersHTML + `<h1 id="letter_${i}" class="letter">_</h1>`;
     // }
     
-    // return `<div id="placeholders" class="placeholders-wrapper">${placeholdersHTML}</div>` // уберем gameDiv.innerHTML и просто вернем разметку при помощи return
+    return `<div id="placeholders" class="placeholders-wrapper">${placeholdersHTML}</div>` // уберем gameDiv.innerHTML и просто вернем разметку при помощи return
 }
 
 export const startGame = () => {
@@ -47,3 +50,4 @@ export const startGame = () => {
 // const numbers = [1, 2, 3, 4, 5]
 // const res = numbers.reduce((acc, curr) => acc + curr, '')
 // console.log(res);
+console.log(KEYBOARD_LETTERS);
