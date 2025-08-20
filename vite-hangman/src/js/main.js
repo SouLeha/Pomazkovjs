@@ -5,6 +5,4 @@ import { startGame } from "./game";
 darkModeHandle()
 
 const startGameButton = document.getElementById('startGame');
-startGameButton.addEventListener('click', () => {
-    console.log('Start game');
-})
+startGameButton.addEventListener('click', startGame)

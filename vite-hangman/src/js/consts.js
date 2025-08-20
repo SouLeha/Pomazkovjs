@@ -1,1 +1,1 @@
-export const WORDS = ['code', 'frontand', 'programming']
+export const WORDS = ['code', 'frontend', 'programming']
