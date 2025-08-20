@@ -35,6 +35,19 @@ const createPlaceholdersHTML = () => {
     return `<div id="placeholders" class="placeholders-wrapper">${placeholdersHTML}</div>` // уберем gameDiv.innerHTML и просто вернем разметку при помощи return
 }
 
+const createKeyboard = () => {
+    const keyboard = document.createElement('div');
+    keyboard.classList.add('keyboard');
+    keyboard.id = 'keyboard'
+
+    const keyboardHTML = KEYBOARD_LETTERS.reduce((acc, curr) => {
+       return acc + `<button class="button-primary" id="${curr}">${curr}</button>`
+    }, '')
+
+    keyboard.innerHTML = keyboardHTML;
+    return keyboard;
+}
+
 export const startGame = () => {
     const randomIndex = Math.floor(Math.random() * WORDS.length)
     // Math.random() этот метод возвращает случайное число от 0 до < 1
@@ -44,10 +57,13 @@ export const startGame = () => {
     sessionStorage.setItem('word', wordToGuess) // хранилище на время сессии
 
     gameDiv.innerHTML = createPlaceholdersHTML(); //перезапишем html тем что нам вернет  наша функция createPlaceholdersHTML
+    const keyboardDiv = createKeyboard();
+    gameDiv.appendChild(keyboardDiv);
+    //gameDiv.innerHTML += createKeyboard ();
+    //gameDiv.innerHTML = gameDiv.innerHTML + ..
 }
 
 // Метод REDUSE
 // const numbers = [1, 2, 3, 4, 5]
 // const res = numbers.reduce((acc, curr) => acc + curr, '')
 // console.log(res);
-console.log(KEYBOARD_LETTERS);
